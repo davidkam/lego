@@ -42,7 +42,6 @@ class LegoMosaic {
     document.getElementById("mosaicWidth").innerHTML = this.#mosaicWidth;
     document.getElementById("mosaicHeight").innerHTML = this.#mosaicHeight;
     document.getElementById("mosaicResolution").innerHTML = this.#mosaicWidth * this.#mosaicHeight;
-    console.log("here");
     mosaicRatio.value = (this.#mosaicWidth / factor) + ":" + (this.#mosaicHeight / factor);
   }
 
@@ -101,19 +100,64 @@ function loadImage(e) {
     mosaicHeight.step = 16;
     mosaicRatio.disabled = false;
     drawCropper();
+
+    // show cropper+resolution options
+    accordions = document.getElementById("selectOptions").getElementsByClassName("accordion-button");
+    accordions[0].classList.remove("collapsed");
+    document.getElementById("selectOptionsOne").classList.add("show");
   }
 }
 
+function loadMosaicImage(e) {
+  let img = new Image();
+  let f = uploadImage.files[0];
+  let url = window.URL || window.webkitURL;
+  let src = url.createObjectURL(f);
+
+  img.src = src;
+  img.onload = function () {
+    imageImg.width = document.getElementById("imageSelect").clientWidth;
+    imageImg.src = src;
+    url.revokeObjectURL(src);
+    lm.imageWidth = img.width;
+    lm.imageHeight = img.height;
+    lm.imageMetadata = null;
+    let imageWidth = Math.floor(img.width / 16) * 16;
+    let imageHeight = Math.floor(img.height / 16) * 16;
+    mosaicWidth.min = 16;
+    mosaicWidth.max = imageWidth;
+    mosaicWidth.value = imageWidth;
+    mosaicWidth.step = 16;
+    mosaicHeight.min = 16;
+    mosaicHeight.max = imageHeight;
+    mosaicHeight.value = imageHeight;
+    mosaicHeight.step = 16;
+    mosaicRatio.disabled = false;
+    drawCropper();
+
+    // show cropper+resolution options
+    accordions = document.getElementById("selectOptions").getElementsByClassName("accordion-button");
+    accordions[0].classList.remove("collapsed");
+    document.getElementById("selectOptionsOne").classList.add("show");
+  }
+}
+
+function getCropperBlob() {
+  cropper.getCroppedCanvas({
+    fillColor: '#fff',
+    imageSmoothingEnabled: false,
+    imageSmoothingQuality: 'high',
+  }).toBlob((blob) => {
+    console.log(blob);
+  });
+}
+
 function drawCropper() {
-  console.log("drawCropper");
-  console.log("lm1", lm);
   lm.mosaicMetaData = null;
-  console.log("lm2", lm);
 
   imageImg.addEventListener('ready', resizeCropBox);
 
   if (cropper) {
-    console.log("cropper destroy");
     cropper.destroy();
   }
 
@@ -123,24 +167,17 @@ function drawCropper() {
     zoomOnWheel: false,
     zoomOnTouch: false,
     autoCropArea: 0,
-    crop(event) {
-      //console.log(event.detail.width);
-      //console.log(event.detail.height);
-    },
+  });
+  imageImg.addEventListener('cropend', (event) => {
+    getCropperBlob();
   });
 }
 
 function resizeCropBox() {
   if (cropper.ready === true) {
+    console.log("cropper ready");
     let contData = cropper.getContainerData();
     cropper.setCropBoxData({ width: lm.mosaicWidth / lm.imageWidth * contData.width, height: lm.mosaicHeight / lm.imageHeight * contData.height });
-    cropper.getCroppedCanvas({
-      fillColor: '#fff',
-      imageSmoothingEnabled: false,
-      imageSmoothingQuality: 'high',
-    }).toBlob((blob) => {
-      console.log(blob);
-    });
   } else {
     return
   }
@@ -192,7 +229,6 @@ function init() {
   mosaicRatio.addEventListener("blur", updateRatio);
 
   lm = new LegoMosaic()
-  console.log("lm",lm)
 
   // dem popovers for help!
   var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))

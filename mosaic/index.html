@@ -45,11 +45,11 @@
           <div class="accordion" id="selectOptions">
             <div class="accordion-item">
               <h2 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#selectOptionsOne" aria-expanded="true" aria-controls="selectOptionsOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#selectOptionsOne" aria-expanded="false" aria-controls="selectOptionsOne">
                   Image Crop and Resolution
                 </button>
               </h2>
-              <div id="selectOptionsOne" class="accordion-collapse collapse show">
+              <div id="selectOptionsOne" class="accordion-collapse collapse">
                 <div class="accordion-body">
                   <div class="form-group row">
                     <label for="mosaicRatio" class="col-sm-3 col-form-label">
@@ -87,12 +87,26 @@
                         data-bs-content='Use the slider to adjust the width of your mosaic. Moving the slider to left decreases the width of the mosaic while moving the slider to the right increases the width of the mosaic.'
                       >
                         ?
-                    </button>
+                      </button>
                     </label>
                     <input type="range" class="form-range" id="mosaicWidthRange">
                   </div>
                   <div>
-                    <label for="mosaicHeight" class="form-label">Mosaic Height</label>
+                    <label for="mosaicHeight" class="form-label">Mosaic Height
+                      <button
+                        role="button"
+                        tabindex="101"
+                        class="btn btn-tiny btn-outline-danger"
+                        data-bs-toggle="popover"
+                        data-bs-trigger="focus" 
+                        data-bs-html="true"
+                        data-bs-title="Mosaic Height"
+                        data-bs-sanitize="false"
+                        data-bs-content='Use the slider to adjust the height of your mosaic. Moving the slider to left decreases the height of the mosaic while moving the slider to the right increases the height of the mosaic.'
+                      >
+                        ?
+                      </button>
+                    </label>
                     <input type="range" class="form-range" id="mosaicHeightRange">
                   </div>
                   <div>
