@@ -143,6 +143,7 @@ function loadMosaicImage(e) {
 }
 
 function getCropperBlob() {
+  console.log(cropper.getCroppedCanvas().getContext("2d").getImageData(0,0,lm.mosaicWidth,lm.mosaicHeight));
   cropper.getCroppedCanvas({
     fillColor: '#fff',
     imageSmoothingEnabled: false,
@@ -168,16 +169,14 @@ function drawCropper() {
     zoomOnTouch: false,
     autoCropArea: 0,
   });
-  imageImg.addEventListener('cropend', (event) => {
-    getCropperBlob();
-  });
+  imageImg.addEventListener('cropend', getCropperBlob);
 }
 
 function resizeCropBox() {
   if (cropper.ready === true) {
-    console.log("cropper ready");
     let contData = cropper.getContainerData();
     cropper.setCropBoxData({ width: lm.mosaicWidth / lm.imageWidth * contData.width, height: lm.mosaicHeight / lm.imageHeight * contData.height });
+    getCropperBlob();
   } else {
     return
   }
@@ -217,7 +216,7 @@ function init() {
   mosaicRatio = document.getElementById("mosaicRatio");
   mosaicWidth = document.getElementById("mosaicWidthRange");
   mosaicHeight = document.getElementById("mosaicHeightRange");
-  mosaicResolution = document.getElementById("mosaicResolutionRange");
+  mosaicScale = document.getElementById("mosaicScaleRange");
 
   uploadImage.value = '';
   mosaicRatio.value = '';
