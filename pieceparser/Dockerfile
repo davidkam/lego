@@ -1,10 +1,9 @@
 # VERSION 1.0.0
-FROM python:3
-LABEL maintainer="DK"
+FROM python:3.12
 
-ENV WORKING_DIR=/usr/src/app
+WORKDIR app/
 
-COPY requirements.txt ${WORKING_DIR}/requirements.txt
-RUN pip install --no-cache-dir -r ${WORKING_DIR}/requirements.txt
+COPY ./requirements.txt /tmp
+RUN pip install -r /tmp/requirements.txt
 
-WORKDIR ${WORKING_DIR}
+CMD ["tail", "-f", "/dev/null"]
