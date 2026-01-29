@@ -211,6 +211,7 @@ function gcd(a,b) {
 }
 
 function init() {
+  console.log(bricklink);
   imageImg = document.getElementById("image");
   uploadImage = document.getElementById("uploadImage")
   mosaicRatio = document.getElementById("mosaicRatio");
