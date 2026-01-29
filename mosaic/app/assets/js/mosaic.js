@@ -210,8 +210,16 @@ function gcd(a,b) {
   return gcd(b, a % b);
 }
 
-function init() {
+async function generateSources() {
+  sources.forEach(option => {
+  });
+  console.log(sources);
+  const response = await fetch('assets/data/bricklink.json');
+  const bricklink = await response.json();
   console.log(bricklink);
+}
+
+async function init() {
   imageImg = document.getElementById("image");
   uploadImage = document.getElementById("uploadImage")
   mosaicRatio = document.getElementById("mosaicRatio");
@@ -235,6 +243,11 @@ function init() {
   var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
     return new bootstrap.Popover(popoverTriggerEl)
   })
+
+  await generateSources();
 }
 
+const sources = [
+  {id: 'bricklink', value: 'Bricklink'},
+]
 window.onload = init;
