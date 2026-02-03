@@ -1,5 +1,5 @@
 services:
-  bricklink-scraper:
+  brickowl-scraper:
     build: ./
     volumes:
       - ./app:/app/

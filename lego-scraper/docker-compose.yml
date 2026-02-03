@@ -1,0 +1,7 @@
+services:
+  lego-scraper:
+    build: ./
+    volumes:
+      - ./app:/app/
+    env_file:
+      - .env

@@ -29,7 +29,6 @@ class BrickowlColorScraper:
             self.process_item(item)
         self.flatten()
         '''
-        self.process_colors()
         self.export_data()
         '''
 
@@ -78,8 +77,24 @@ class BrickowlColorScraper:
         data = self.group_by_bocolor()
         data = self.flatten_by_lego_id(data)
         for color_name, items in data.items():
+            color_name = color_name.title()
+            if len(items) == 1:
+                item = items[0]
+                if len(item['lego_color_names']) != 0:
+                    # multiple lego colors
+                    print(1, color_name, item)
+                    print()
+                else:
+                    # single lego color
+                    lego_color_name = item['lego_color_name'].title()
+                    # if lego_color_name != color_name:
+
+            else:
+                print("2", color_name, items)
+                print()
             for item in items:
-                print(color_name, item)
+                pass
+                # print(color_name, item)
 
     def group_by_bocolor(self):
         """
@@ -138,13 +153,6 @@ class BrickowlColorScraper:
                     })
 
         return data
-
-    def process_colors(self):
-        for lego_color_id, color_list in self.data.items():
-            if len(color_list) > 1:
-                hex_list = set(d['hex_color'] for d in color_list)
-                if len(hex_list) > 1:
-                    print(lego_color_id, color_list)
 
     def export_data(self):
         data = {

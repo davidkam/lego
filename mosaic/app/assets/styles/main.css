@@ -19,3 +19,18 @@ body {
 .table tr td {
   width: 50%;
 }
+
+#paletteSelect {
+  cursor: default;
+}
+
+.color-select {
+  --bs-btn-border-color: gray;
+  --bs-btn-active-border-color: white;
+  height: 30px;
+  width: 30px;
+  margin-top: 4px;
+  margin-left: 2px;
+}
+
+

@@ -210,13 +210,40 @@ function gcd(a,b) {
   return gcd(b, a % b);
 }
 
-async function generateSources() {
-  sources.forEach(option => {
-  });
-  console.log(sources);
-  const response = await fetch('assets/data/bricklink.json');
-  const bricklink = await response.json();
-  console.log(bricklink);
+async function generateColorSelect() {
+  const response = await fetch('assets/data/lego.json');
+  const colors = await response.json();
+  const paletteSelect = document.getElementById('paletteSelect');
+  paletteSelect.replaceChildren();
+  let x = 0;
+  for (const color of colors){
+    x++;
+
+    let checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.classList.add('btn-check');
+    checkbox.autocomplete = 'off';
+    checkbox.value = color['hex'];
+    checkbox.id = 'btn-check' + x;
+
+    let label = document.createElement('label')
+    label.htmlFor = 'btn-check' + x;
+    label.classList.add('btn');
+    label.classList.add('btn-primary');
+    label.classList.add('color-select');
+    label.style.cssText = 'background-color: #' + color['hex'];
+    label.appendChild(document.createTextNode(' '));
+
+    paletteSelect.appendChild(checkbox);
+    paletteSelect.appendChild(label);
+  } 
+
+
+/*
+                        <input type="checkbox" class="btn-check" id="btn-check2" autocomplete="off">
+                        <label class="btn btn-primary color-select" for="btn-check2"> </label>
+*/
+
 }
 
 async function init() {
@@ -244,10 +271,7 @@ async function init() {
     return new bootstrap.Popover(popoverTriggerEl)
   })
 
-  await generateSources();
+  await generateColorSelect();
 }
 
-const sources = [
-  {id: 'bricklink', value: 'Bricklink'},
-]
 window.onload = init;
